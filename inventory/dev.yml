@@ -1,0 +1,22 @@
+all:
+  children:
+    nfs:
+      hosts:
+        nfs1:
+          ansible_host: 172.31.42.229
+          ansible_user: ec2-user
+    webservers:
+      hosts:
+        web1:
+          ansible_host: 172.31.47.4
+          ansible_user: ec2-user
+    db:
+      hosts:
+        db1:
+          ansible_host: 172.31.34.41
+          ansible_user: ubuntu
+    lb:
+      hosts:
+        lb1:
+          ansible_host: 172.31.34.168
+          ansible_user: ubuntu
