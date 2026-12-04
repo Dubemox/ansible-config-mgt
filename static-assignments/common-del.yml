@@ -1,0 +1,23 @@
+---
+- name: Remove wireshark from RHEL servers (web and nfs)
+  hosts: webservers, nfs
+  become: yes
+  tasks:
+    - name: Delete wireshark
+      ansible.builtin.dnf:
+        name: wireshark
+        state: absent
+
+- name: Remove wireshark from Ubuntu servers (lb and db)
+  hosts: lb, db
+  become: yes
+  tasks:
+    - name: Delete wireshark
+      ansible.builtin.apt:
+        name:
+          - wireshark
+          - wireshark-qt
+        state: absent
+        autoremove: yes
+        purge: yes
+        autoclean: yes
