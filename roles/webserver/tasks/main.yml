@@ -1,0 +1,30 @@
+---
+- name: Configure the tooling webserver
+  become: true
+  block:
+    - name: Install Apache and Git
+      ansible.builtin.dnf:
+        name:
+          - httpd
+          - git
+        state: present
+
+    - name: Clone the tooling repository
+      ansible.builtin.git:
+        repo: "{{ tooling_repo }}"
+        dest: "{{ tooling_clone_dir }}"
+        force: yes
+
+    - name: Deploy the html folder to the web root
+      ansible.builtin.copy:
+        src: "{{ tooling_clone_dir }}/html/"
+        dest: "{{ web_root }}/"
+        remote_src: yes
+        owner: apache
+        group: apache
+
+    - name: Make sure httpd is started and enabled
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: yes

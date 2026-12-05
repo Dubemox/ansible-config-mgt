@@ -1,0 +1,4 @@
+---
+tooling_repo: https://github.com/Dubemox/tooling.git
+tooling_clone_dir: /opt/tooling
+web_root: /var/www/html
