@@ -1,0 +1,5 @@
+---
+- name: Configure UAT web servers
+  hosts: uat-webservers
+  roles:
+    - webserver
