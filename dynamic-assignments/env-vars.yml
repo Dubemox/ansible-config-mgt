@@ -1,0 +1,21 @@
+---
+- name: Collate variables from the env-specific file, if it exists
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Load variables matching the inventory file name
+      ansible.builtin.include_vars: "{{ item }}"
+      with_first_found:
+        - files:
+            - "{{ inventory_file | basename }}"
+          paths:
+            - "{{ playbook_dir }}/../env-vars"
+          skip: true
+      tags:
+        - always
+
+    - name: Show which environment was loaded
+      ansible.builtin.debug:
+        var: env_name
+      tags:
+        - always
