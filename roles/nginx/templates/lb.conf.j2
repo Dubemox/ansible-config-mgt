@@ -1,0 +1,12 @@
+upstream backend {
+{% for h in groups[lb_backend_group] %}
+    server {{ hostvars[h].ansible_host }}:80;
+{% endfor %}
+}
+
+server {
+    listen 80;
+    location / {
+        proxy_pass http://backend;
+    }
+}
