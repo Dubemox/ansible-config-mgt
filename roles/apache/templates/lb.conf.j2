@@ -1,0 +1,10 @@
+<VirtualHost *:80>
+    <Proxy "balancer://mycluster">
+{% for h in groups[lb_backend_group] %}
+        BalancerMember http://{{ hostvars[h].ansible_host }}:80
+{% endfor %}
+    </Proxy>
+    ProxyPreserveHost On
+    ProxyPass / balancer://mycluster/
+    ProxyPassReverse / balancer://mycluster/
+</VirtualHost>
